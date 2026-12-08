@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monster School Transport Detectives — IP p.22</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sun-yellow: #FFD43B;
+      --sun-orange: #FF922B;
+      --sky-blue: #339AF0;
+      --mint-green: #20C997;
+      --coral-pink: #FF6B6B;
+      --grape-purple: #845EF7;
+      --cream-bg: #FFFDF7;
+      --card-white: #FFFFFF;
+      --ink-dark: #1E293B;
+      --ink-muted: #64748B;
+      --shadow-soft: 0 10px 25px rgba(30, 41, 59, 0.08);
+      --shadow-pop: 0 6px 0 rgba(30, 41, 59, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top left, #FFF3BF 0%, #E7F5FF 48%, #E6FCF5 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Top Header & Clear Audio Selector */
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      background: var(--card-white);
+      border-radius: 26px;
+      padding: 14px 22px;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid #FFE066;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .monster-mascot {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #FF922B, #FFD43B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 4px 0 #E67700;
+      animation: bounceSlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: #1864AB;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Voice Control Bar */
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 8px 12px;
+      border-radius: 18px;
+      border: 2px solid #CBD5E1;
+    }
+
+    .audio-controls label {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .voice-select {
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 2px solid #94A3B8;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: white;
+      color: var(--ink-dark);
+      max-width: 210px;
+      cursor: pointer;
+    }
+
+    .btn-test-voice {
+      background: var(--sky-blue);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1971C2;
+    }
+
+    .btn-test-voice:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1971C2;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      background: white;
+      border: 3px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 12px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 #CBD5E1;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--sun-yellow);
+      border-color: #F59F00;
+      color: #5C3C00;
+      box-shadow: 0 5px 0 #E67700;
+      transform: translateY(-2px);
+    }
+
+    /* Main Panel */
+    .stage-panel {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--card-white);
+      border-radius: 30px;
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid #E2E8F0;
+      display: none;
+    }
+
+    .stage-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed #E2E8F0;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #1864AB;
+    }
+
+    .badge-pill {
+      background: #E7F5FF;
+      color: #1971C2;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Stage 1: Transport Cards & TPR Spinner */
+    .transport-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .t-card {
+      background: #F8FAFC;
+      border: 3px solid #CBD5E1;
+      border-radius: 22px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      box-shadow: 0 5px 0 #CBD5E1;
+    }
+
+    .t-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--sky-blue);
+      background: #F0F9FF;
+    }
+
+    .t-card.special {
+      background: #FFF9DB;
+      border-color: #FCC419;
+      box-shadow: 0 5px 0 #FAB005;
+    }
+
+    .t-emoji {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .t-phrase {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--ink-dark);
+    }
+
+    .t-prep {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      font-weight: 800;
+    }
+
+    .prep-by { background: #D0EBFF; color: #1864AB; }
+    .prep-on { background: #FFE3E3; color: #C92A2A; }
+
+    /* TPR Action Flash Box */
+    .tpr-box {
+      background: linear-gradient(135deg, #FFF3BF 0%, #FFE8CC 100%);
+      border: 3px solid #FFA94D;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .tpr-display {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .tpr-result {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      color: #D9480F;
+      margin: 4px 0;
+    }
+
+    .action-btn {
+      background: var(--mint-green);
+      color: white;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #0CA678;
+    }
+
+    .action-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #0CA678;
+    }
+
+    /* Stage 2: Macau Map Bump Race */
+    .race-scoreboard {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .team-card {
+      padding: 12px 24px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+    }
+
+    .team-pink {
+      background: #FFF0F6;
+      border: 3px solid #FF8787;
+      color: #C92A2A;
+    }
+
+    .team-blue {
+      background: #E7F5FF;
+      border: 3px solid #4DABF7;
+      color: #1864AB;
+    }
+
+    .track-board {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 8px;
+      margin: 20px 0;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .track-board {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .track-tile {
+      background: #F8FAFC;
+      border: 3px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      min-height: 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .track-tile.place {
+      background: #E6FCF5;
+      border-color: #38D9A9;
+    }
+
+    .track-tile.transport {
+      background: #E7F5FF;
+      border-color: #4DABF7;
+    }
+
+    .tokens-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      font-size: 1.6rem;
+    }
+
+    .race-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    /* Stage 3: 3x3 Detective Bingo */
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto 20px;
+    }
+
+    .bingo-cell {
+      background: #F8FAFC;
+      border: 3px solid #CBD5E1;
+      border-radius: 22px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 5px 0 #CBD5E1;
+      transition: all 0.15s;
+    }
+
+    .bingo-cell.stamped {
+      background: #FFF9DB;
+      border-color: #FCC419;
+      box-shadow: 0 5px 0 #F59F00;
+    }
+
+    .star-stamp {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 1.5rem;
+      display: none;
+    }
+
+    .bingo-cell.stamped .star-stamp {
+      display: block;
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3); }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Stage 4: IP p.22 Writing Scaffold */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      background: #F1F5F9;
+      border: 2px solid #94A3B8;
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--grape-purple);
+      color: white;
+      border-color: #6741D9;
+    }
+
+    .writing-paper {
+      background: #FFFDF7;
+      border: 3px solid #FFD43B;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
+      line-height: 2.2;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 150px;
+      border-bottom: 3px solid #1864AB;
+      color: #1864AB;
+      text-align: center;
+      padding: 0 10px;
+      margin: 0 4px;
+      background: #E7F5FF;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .wb-chip {
+      background: white;
+      border: 2px solid var(--sky-blue);
+      color: #1864AB;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #A5D8FF;
+    }
+
+    .wb-chip:active {
+      transform: translateY(2px);
+    }
+
+    .checklist-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #E6FCF5;
+      border: 2px solid #63E6BE;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-weight: 800;
+      color: #087F5B;
+    }
+
+    .checklist-row label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Modal for Bump RPS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      border: 4px solid var(--sun-yellow);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar with Clear Voice Selector -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="monster-mascot">👾</div>
+      <div>
+        <h1>Monster School Transport Detectives</h1>
+        <p>Longman English World 2A • Chapter 5 Integrated Practice (p.22)</p>
+      </div>
+    </div>
+
+    <div class="audio-controls">
+      <label for="voiceSelect">🎙️ Clear Voice:</label>
+      <select id="voiceSelect" class="voice-select" title="Choose clearest English voice"></select>
+      <button class="btn-test-voice" onclick="speak('Hello Monster Detectives! How do you come to school?')">🔊 Test</button>
+    </div>
+  </header>
+
+  <!-- Stage Switcher -->
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchStage(1, this)">1️⃣ Magic Transport & TPR</button>
+    <button class="tab-btn" onclick="switchStage(2, this)">2️⃣ Macau Bump Race</button>
+    <button class="tab-btn" onclick="switchStage(3, this)">3️⃣ Detective Bingo</button>
+    <button class="tab-btn" onclick="switchStage(4, this)">4️⃣ IP p.22 Writing</button>
+  </nav>
+
+  <!-- STAGE 1: Magic Transport & TPR -->
+  <section id="stage-1" class="stage-panel active">
+    <div class="section-header">
+      <h2>1. Magic Transport &amp; TPR Action Flash (6 mins)</h2>
+      <span class="badge-pill">Tap any card to hear clear pronunciation!</span>
+    </div>
+
+    <div class="transport-grid" id="transportGrid"></div>
+
+    <div class="tpr-box">
+      <div class="tpr-display">
+        <div style="font-weight: 800; color: #9C4221;">⚡ TPR Action Flash Spinner (5-sec Freeze!)</div>
+        <div class="tpr-result" id="tprText">Ready? Tap Spin!</div>
+        <div id="tprTimer" style="font-weight: 800; color: #D9480F;">Timer: 5s</div>
+      </div>
+      <button class="action-btn" onclick="spinTPR()">🎲 Spin &amp; Act!</button>
+    </div>
+  </section>
+
+  <!-- STAGE 2: Macau Map Bump Race -->
+  <section id="stage-2" class="stage-panel">
+    <div class="section-header">
+      <h2>2. Macau Map Bump Race (10 mins)</h2>
+      <span class="badge-pill">Say the full sentence on every tile!</span>
+    </div>
+
+    <div class="race-scoreboard">
+      <div class="team-card team-pink">
+        <span>🩷 Pink Monsters: <strong id="pinkScore">0</strong></span>
+        <button class="btn-test-voice" style="background:#FA5252;box-shadow:0 3px 0 #C92A2A;" onclick="moveMonster('pink', 1)">Step ➔</button>
+      </div>
+      <div class="team-card team-blue">
+        <span>💙 Blue Monsters: <strong id="blueScore">0</strong></span>
+        <button class="btn-test-voice" onclick="moveMonster('blue', -1)">⬅ Step</button>
+      </div>
+    </div>
+
+    <div class="track-board" id="trackBoard"></div>
+
+    <div class="race-controls">
+      <button class="action-btn" style="background:#FF922B;box-shadow:0 5px 0 #D9480F;" onclick="openBumpModal()">✊✌️✋ Bump Battle!</button>
+      <button class="preset-btn" onclick="resetRace()">🔄 Reset Track</button>
+    </div>
+  </section>
+
+  <!-- STAGE 3: 3x3 Detective Bingo -->
+  <section id="stage-3" class="stage-panel">
+    <div class="section-header">
+      <h2>3. Mystery Detective 3×3 Bingo (9 mins)</h2>
+      <span class="badge-pill" id="bingoStatus">Lines Completed: 0 / 2</span>
+    </div>
+
+    <div style="text-align:center; margin-bottom:14px; font-weight:800; color:#1864AB;">
+      Ask: <span style="background:#D0EBFF;padding:3px 10px;border-radius:10px;">"Where do you live?"</span> &nbsp;
+      <span style="background:#FFF3BF;padding:3px 10px;border-radius:10px;color:#8F4700;">"How do you come to school?"</span>
+    </div>
+
+    <div class="bingo-grid" id="bingoGrid"></div>
+
+    <div style="text-align:center;">
+      <button class="action-btn" onclick="initBingo()">🔀 Shuffle New Bingo Card</button>
+    </div>
+  </section>
+
+  <!-- STAGE 4: IP p.22 Writing Scaffold -->
+  <section id="stage-4" class="stage-panel">
+    <div class="section-header">
+      <h2>4. Guided Practice: IP p.22 Writing Scaffold (15 mins)</h2>
+      <span class="badge-pill" id="writingTimer">⏱️ 10:00</span>
+    </div>
+
+    <div class="preset-bar">
+      <button class="preset-btn active" onclick="setWritingPreset('fifi', this)">👾 Character 1: Fifi</button>
+      <button class="preset-btn" onclick="setWritingPreset('dada', this)">👾 Character 2: Dada</button>
+      <button class="preset-btn" onclick="setWritingPreset('self', this)">🧒 My Self (Fill In)</button>
+      <button class="btn-test-voice" onclick="readWritingAloud()">🔊 Read Passage</button>
+      <button class="preset-btn" onclick="toggleWritingTimer()">▶️ Start / Pause 10m</button>
+    </div>
+
+    <div class="writing-paper" id="writingPaper"></div>
+
+    <div style="font-weight:800; margin-bottom:8px; color:#475569;">🧱 Word Bank (Tap a word block to fill blanks in "My Self" mode):</div>
+    <div class="word-bank" id="wordBank"></div>
+
+    <div class="checklist-row">
+      <span>✅ Detective Check:</span>
+      <label><input type="checkbox" /> 1. Capital letters (I / Class 2B / Taipa)</label>
+      <label><input type="checkbox" /> 2. Prepositions (live <u>in</u> / <u>by</u> bus / <u>on</u> foot)</label>
+      <label><input type="checkbox" /> 3. Full stops ( . ) at the end</label>
+    </div>
+  </section>
+
+  <!-- Bump Battle Modal -->
+  <div class="modal-backdrop" id="bumpModal">
+    <div class="modal-box">
+      <h2 style="margin-top:0; color:#D9480F;">💥 BUMP! Rock, Paper, Scissors!</h2>
+      <p style="font-weight:700; color:#475569;">Both monsters met on the track! Play 1 round of Rock, Paper, Scissors:</p>
+      <div id="rpsResult" style="font-size:3rem; margin:16px 0;">✊ ✌️ ✋</div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="action-btn" onclick="rollRPS()">🎲 Roll Duel</button>
+        <button class="preset-btn" onclick="closeBumpModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================
+       1. CRYSTAL-CLEAR TTS ENGINE (Filters out raspy/robotic voices)
+       ========================================================== */
+    let selectedVoice = null;
+    const voiceSelect = document.getElementById('voiceSelect');
+
+    function populateClearVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const allVoices = window.speechSynthesis.getVoices();
+      const enVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+      // Rank voices so natural HD voices come first and harsh legacy voices are avoided
+      const scoreVoice = (v) => {
+        const name = v.name.toLowerCase();
+        let score = 0;
+        if (name.includes('natural')) score += 50;
+        if (name.includes('google uk english female') || name.includes('google us english')) score += 45;
+        if (name.includes('aria') || name.includes('jenny') || name.includes('sonia') || name.includes('libby')) score += 42;
+        if (name.includes('samantha') || name.includes('daniel') || name.includes('karen') || name.includes('moira')) score += 40;
+        if (name.includes('google')) score += 30;
+        if (name.includes('microsoft')) score += 20;
+        if (name.includes('espeak') || name.includes('compact') || name.includes('fred') || name.includes('albert')) score -= 50;
+        return score;
+      };
+
+      const sorted = (enVoices.length ? enVoices : allVoices).sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+      voiceSelect.innerHTML = '';
+      sorted.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${v.name.replace(/Microsoft |Google /g, '')} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      if (sorted.length > 0) {
+        selectedVoice = sorted[0];
+      }
+
+      voiceSelect.onchange = () => {
+        selectedVoice = sorted[parseInt(voiceSelect.value, 10)];
+        speak("Hello! Let's learn English together!");
+      };
+    }
+
+    if ('speechSynthesis' in window) {
+      populateClearVoices();
+      window.speechSynthesis.onvoiceschanged = populateClearVoices;
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.lang = selectedVoice ? selectedVoice.lang : 'en-GB';
+      utter.rate = 0.88; // Clear, child-friendly pace
+      utter.pitch = 1.04; // Warm, non-raspy tone
+      utter.volume = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* Soft Web Audio Sound Effects (No harsh sawtooth buzz) */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playChime(freqs = [523.25, 659.25, 783.99]) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      freqs.forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * 0.08);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.08 + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + i * 0.08);
+        osc.stop(audioCtx.currentTime + i * 0.08 + 0.22);
+      });
+    }
+
+    function playSoftBoop() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(170, audioCtx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.22);
+    }
+
+    /* ==========================================================
+       2. NAVIGATION
+       ========================================================== */
+    function switchStage(num, btn) {
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`stage-${num}`).classList.add('active');
+      btn.classList.add('active');
+      playChime([523.25, 659.25]);
+    }
+
+    /* ==========================================================
+       3. STAGE 1: MAGIC TRANSPORT & TPR
+       ========================================================== */
+    const transports = [
+      { emoji: '🦆🚌', phrase: 'by duck bus', sentence: 'Look! A duck bus! Can it go on water?', prep: 'Fun Corner', special: true },
+      { emoji: '🚝', phrase: 'by suspended monorail', sentence: 'Look! A suspended monorail! It hangs in the air!', prep: 'Fun Corner', special: true },
+      { emoji: '🚌', phrase: 'by bus', sentence: 'I come to school by bus.', prep: 'by + transport', special: false },
+      { emoji: '🚈', phrase: 'by LRT', sentence: 'I come to school by L R T.', prep: 'by + transport', special: false },
+      { emoji: '🚐', phrase: 'by school bus', sentence: 'I come to school by school bus.', prep: 'by + transport', special: false },
+      { emoji: '🚗', phrase: 'by car', sentence: 'I come to school by car.', prep: 'by + transport', special: false },
+      { emoji: '🛵', phrase: 'by motorcycle', sentence: 'I come to school by motorcycle.', prep: 'by + transport', special: false },
+      { emoji: '🚕', phrase: 'by taxi', sentence: 'I come to school by taxi.', prep: 'by + transport', special: false },
+      { emoji: '🚇', phrase: 'by metro', sentence: 'I come to school by metro.', prep: 'by + transport', special: false },
+      { emoji: '👟', phrase: 'on foot', sentence: 'I come to school on foot.', prep: 'on foot (No by!)', special: false }
+    ];
+
+    const transportGrid = document.getElementById('transportGrid');
+    transports.forEach(t => {
+      const card = document.createElement('div');
+      card.className = `t-card ${t.special ? 'special' : ''}`;
+      const prepClass = t.phrase === 'on foot' ? 'prep-on' : 'prep-by';
+      card.innerHTML = `
+        <span class="t-emoji">${t.emoji}</span>
+        <div class="t-phrase">${t.phrase}</div>
+        <span class="t-prep ${prepClass}">${t.prep}</span>
+      `;
+      card.onclick = () => {
+        playChime([587.33, 783.99]);
+        speak(t.sentence);
+      };
+      transportGrid.appendChild(card);
+    });
+
+    let tprCountdown = null;
+    function spinTPR() {
+      const pick = transports[Math.floor(Math.random() * transports.length)];
+      document.getElementById('tprText').textContent = `${pick.emoji} ${pick.phrase.toUpperCase()}!`;
+      speak(`Show me! ${pick.phrase}!`);
+      playChime([523.25, 659.25, 783.99]);
+
+      clearInterval(tprCountdown);
+      let sec = 5;
+      document.getElementById('tprTimer').textContent = `Timer: ${sec}s`;
+      tprCountdown = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          document.getElementById('tprTimer').textContent = `Timer: ${sec}s`;
+        } else {
+          clearInterval(tprCountdown);
+          document.getElementById('tprTimer').textContent = `🛑 FREEZE!`;
+          speak('Freeze!');
+        }
+      }, 1000);
+    }
+
+    /* ==========================================================
+       4. STAGE 2: MACAU MAP BUMP RACE
+       ========================================================== */
+    const raceTiles = [
+      { type: 'place', icon: '🏘️', label: 'Fai Chi Kei', say: 'I live in Fai Chi Kei.' },
+      { type: 'transport', icon: '🚌', label: 'by bus', say: 'I come to school by bus.' },
+      { type: 'place', icon: '🏙️', label: 'Mong Ha', say: 'I live in Mong Ha.' },
+      { type: 'transport', icon: '🚈', label: 'by LRT', say: 'I come to school by L R T.' },
+      { type: 'place', icon: '🏫', label: 'Iao Hon', say: 'I live in Iao Hon.' },
+      { type: 'transport', icon: '👟', label: 'on foot', say: 'I come to school on foot.' },
+      { type: 'place', icon: '🌉', label: 'Taipa', say: 'I live in Taipa.' },
+      { type: 'transport', icon: '🚗', label: 'by car', say: 'I come to school by car.' },
+      { type: 'place', icon: '🏡', label: 'Coloane', say: 'I live in Coloane.' }
+    ];
+
+    let pinkPos = 0;
+    let bluePos = raceTiles.length - 1;
+    let pinkScore = 0;
+    let blueScore = 0;
+
+    function renderTrack() {
+      const board = document.getElementById('trackBoard');
+      board.innerHTML = '';
+      raceTiles.forEach((tile, idx) => {
+        const div = document.createElement('div');
+        div.className = `track-tile ${tile.type}`;
+        div.innerHTML = `
+          <div style="font-size:1.7rem;">${tile.icon}</div>
+          <div style="font-weight:800; font-size:0.95rem;">${tile.label}</div>
+          <div class="tokens-row">
+            ${pinkPos === idx ? '🩷' : ''}
+            ${bluePos === idx ? '💙' : ''}
+          </div>
+        `;
+        div.onclick = () => {
+          playChime([659.25]);
+          speak(tile.say);
+        };
+        board.appendChild(div);
+      });
+    }
+
+    function moveMonster(team, delta) {
+      if (team === 'pink') {
+        pinkPos = Math.min(raceTiles.length - 1, pinkPos + delta);
+        speak(raceTiles[pinkPos].say);
+        if (pinkPos === raceTiles.length - 1) {
+          pinkScore++;
+          document.getElementById('pinkScore').textContent = pinkScore;
+          playChime([523.25, 659.25, 783.99, 1046.5]);
+          pinkPos = 0;
+        }
+      } else {
+        bluePos = Math.max(0, bluePos + delta);
+        speak(raceTiles[bluePos].say);
+        if (bluePos === 0) {
+          blueScore++;
+          document.getElementById('blueScore').textContent = blueScore;
+          playChime([523.25, 659.25, 783.99, 1046.5]);
+          bluePos = raceTiles.length - 1;
+        }
+      }
+      renderTrack();
+      if (pinkPos === bluePos) {
+        openBumpModal();
+      }
+    }
+
+    function resetRace() {
+      pinkPos = 0;
+      bluePos = raceTiles.length - 1;
+      renderTrack();
+    }
+
+    function openBumpModal() {
+      document.getElementById('bumpModal').style.display = 'flex';
+      speak('Bump! Rock, paper, scissors!');
+    }
+
+    function closeBumpModal() {
+      document.getElementById('bumpModal').style.display = 'none';
+    }
+
+    function rollRPS() {
+      const icons = ['✊ Rock!', '✌️ Scissors!', '✋ Paper!'];
+      const pick = icons[Math.floor(Math.random() * icons.length)];
+      document.getElementById('rpsResult').textContent = pick;
+      playChime([587.33, 880]);
+    }
+
+    /* ==========================================================
+       5. STAGE 3: 3x3 DETECTIVE BINGO
+       ========================================================== */
+    const bingoPool = [
+      { icon: '🏘️', text: 'Lives in Fai Chi Kei', say: 'Where do you live? I live in Fai Chi Kei.' },
+      { icon: '🌉', text: 'Lives in Taipa', say: 'Where do you live? I live in Taipa.' },
+      { icon: '🏙️', text: 'Lives in Mong Ha', say: 'Where do you live? I live in Mong Ha.' },
+      { icon: '🏫', text: 'Lives in Iao Hon', say: 'Where do you live? I live in Iao Hon.' },
+      { icon: '🚌', text: 'Comes by bus', say: 'How do you come to school? I come to school by bus.' },
+      { icon: '👟', text: 'Comes on foot', say: 'How do you come to school? I come to school on foot.' },
+      { icon: '🚐', text: 'Comes by school bus', say: 'How do you come to school? I come to school by school bus.' },
+      { icon: '🚗', text: 'Comes by car', say: 'How do you come to school? I come to school by car.' },
+      { icon: '🚈', text: 'Comes by LRT', say: 'How do you come to school? I come to school by L R T.' }
+    ];
+
+    let bingoState = Array(9).fill(false);
+
+    function initBingo() {
+      bingoState = Array(9).fill(false);
+      const shuffled = [...bingoPool].sort(() => Math.random() - 0.5);
+      const grid = document.getElementById('bingoGrid');
+      grid.innerHTML = '';
+
+      shuffled.forEach((item, idx) => {
+        const cell = document.createElement('div');
+        cell.className = 'bingo-cell';
+        cell.innerHTML = `
+          <span class="star-stamp">⭐</span>
+          <div style="font-size:2.2rem; margin-bottom:6px;">${item.icon}</div>
+          <div style="font-weight:800; font-size:1rem;">${item.text}</div>
+        `;
+        cell.onclick = () => {
+          bingoState[idx] = !bingoState[idx];
+          cell.classList.toggle('stamped', bingoState[idx]);
+          if (bingoState[idx]) {
+            playChime([659.25, 880]);
+            speak(item.say);
+          } else {
+            playSoftBoop();
+          }
+          checkBingoLines();
+        };
+        grid.appendChild(cell);
+      });
+      checkBingoLines();
+    }
+
+    function checkBingoLines() {
+      const lines = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+      ];
+      let count = 0;
+      lines.forEach(line => {
+        if (line.every(i => bingoState[i])) count++;
+      });
+      const status = document.getElementById('bingoStatus');
+      status.textContent = count >= 2 ? `🎉 BINGO! (${count} Lines!)` : `Lines Completed: ${count} / 2`;
+      if (count === 2) {
+        speak('Bingo! Great job Detective!');
+      }
+    }
+
+    /* ==========================================================
+       6. STAGE 4: IP P.22 WRITING SCAFFOLD
+       ========================================================== */
+    const wordBankItems = [
+      'Class 2A', 'Class 2B', 'Class 2C',
+      'Fai Chi Kei', 'Taipa', 'Mong Ha', 'Iao Hon',
+      'by bus', 'by LRT', 'by car', 'by school bus', 'on foot'
+    ];
+
+    let activeBlankIndex = 0;
+    let selfBlanks = ['Tom', 'Class 2A', 'Taipa', 'by bus'];
+    let currentWritingMode = 'fifi';
+
+    function setWritingPreset(mode, btn) {
+      currentWritingMode = mode;
+      document.querySelectorAll('.preset-bar .preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderWritingPaper();
+    }
+
+    function renderWritingPaper() {
+      const paper = document.getElementById('writingPaper');
+      if (currentWritingMode === 'fifi') {
+        paper.innerHTML = `
+          <div>1. I am <span class="blank-slot">Fifi</span> .</div>
+          <div>2. I am in <span class="blank-slot">Class 2B</span> .</div>
+          <div>3. I live in <span class="blank-slot">Sunny Village</span> .</div>
+          <div>4. I come to school <span class="blank-slot">by bus</span> .</div>
+        `;
+      } else if (currentWritingMode === 'dada') {
+        paper.innerHTML = `
+          <div>1. I am <span class="blank-slot">Dada</span> .</div>
+          <div>2. I am in <span class="blank-slot">Class 2C</span> .</div>
+          <div>3. I live in <span class="blank-slot">Cool Village</span> .</div>
+          <div>4. I come to school <span class="blank-slot">on foot</span> .</div>
+        `;
+      } else {
+        paper.innerHTML = `
+          <div>1. I am <span class="blank-slot" onclick="selectBlank(0)">${selfBlanks[0]}</span> .</div>
+          <div>2. I am in <span class="blank-slot" onclick="selectBlank(1)">${selfBlanks[1]}</span> .</div>
+          <div>3. I live in <span class="blank-slot" onclick="selectBlank(2)">${selfBlanks[2]}</span> .</div>
+          <div>4. I come to school <span class="blank-slot" onclick="selectBlank(3)">${selfBlanks[3]}</span> .</div>
+        `;
+      }
+    }
+
+    function selectBlank(idx) {
+      activeBlankIndex = idx;
+      playChime([523.25]);
+    }
+
+    function renderWordBank() {
+      const bank = document.getElementById('wordBank');
+      bank.innerHTML = '';
+      wordBankItems.forEach(word => {
+        const chip = document.createElement('button');
+        chip.className = 'wb-chip';
+        chip.textContent = word;
+        chip.onclick = () => {
+          speak(word);
+          if (currentWritingMode !== 'self') {
+            setWritingPreset('self', document.querySelectorAll('.preset-bar .preset-btn')[2]);
+          }
+          if (word.startsWith('Class')) selfBlanks[1] = word;
+          else if (word.startsWith('by') || word === 'on foot') selfBlanks[3] = word;
+          else selfBlanks[2] = word;
+          renderWritingPaper();
+          playChime([659.25, 783.99]);
+        };
+        bank.appendChild(chip);
+      });
+    }
+
+    function readWritingAloud() {
+      const text = document.getElementById('writingPaper').innerText.replace(/[1-4]\./g, '');
+      speak(text);
+    }
+
+    let writingSeconds = 600;
+    let writingInterval = null;
+    function toggleWritingTimer() {
+      if (writingInterval) {
+        clearInterval(writingInterval);
+        writingInterval = null;
+        return;
+      }
+      writingInterval = setInterval(() => {
+        writingSeconds--;
+        if (writingSeconds <= 0) {
+          clearInterval(writingInterval);
+          writingInterval = null;
+          document.getElementById('writingTimer').textContent = '⏰ Time is up!';
+          speak('Time is up! Pencils down!');
+          return;
+        }
+        const m = String(Math.floor(writingSeconds / 60)).padStart(2, '0');
+        const s = String(writingSeconds % 60).padStart(2, '0');
+        document.getElementById('writingTimer').textContent = `⏱️ ${m}:${s}`;
+      }, 1000);
+    }
+
+    /* Initialize All Stages */
+    renderTrack();
+    initBingo();
+    renderWritingPaper();
+    renderWordBank();
+  </script>
+</body>
+</html>
